@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A3-INFORMATIKA | UNIVED</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        .bg-dark {
+            background-color: #0f172a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(34, 211, 238, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(59, 130, 246, 0.15) 0px, transparent 50%);
+        }
+        .glass {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        @keyframes scroll-text {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-scroll {
+            display: inline-block;
+            white-space: nowrap;
+            animation: scroll-text 20s linear infinite;
+        }
+    </style>
+</head>
+<body class="bg-dark text-slate-200 min-h-screen pb-20">
+
+    <div class="fixed top-0 w-full z-[60] bg-cyan-600 text-slate-900 py-1 overflow-hidden font-bold text-[10px] md:text-xs border-b border-cyan-400">
+        <div class="animate-scroll">
+            📢 INFO TERKINI: Besok ada pengumpulan Tugas Praktek PBO di Lab 3.11! | Pastikan sudah instal JDK terbaru | Info jadwal KRS menyusul di grup WA.
+        </div>
+    </div>
+
+    <nav class="fixed top-7 w-full z-50 glass border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 bg-cyan-500 rounded flex items-center justify-center font-bold text-slate-900">A3</div>
+                <span class="text-xl font-extrabold tracking-tighter">INF<span class="text-cyan-400 text-sm italic">.unived</span></span>
+            </div>
+            <div class="hidden md:flex space-x-6 text-sm font-medium">
+                <a href="#home" class="hover:text-cyan-400 transition">Beranda</a>
+                <a href="#tugas" class="hover:text-cyan-400 transition">Info & Jadwal</a>
+                <a href="#pesan" class="hover:text-cyan-400 transition">Kirim Pesan</a>
+                <a href="#anggota" class="hover:text-cyan-400 transition">Anggota</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="pt-44 pb-12 px-6 text-center">
+        <div class="max-w-4xl mx-auto">
+            <div class="mono text-cyan-400 text-xs mb-4 inline-block px-3 py-1 bg-cyan-400/10 border border-cyan-400/20 rounded-full animate-pulse">
+                System.update("Broadcast_Active");
+            </div>
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 tracking-tight leading-tight">
+                A3 <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-600 font-mono italic">Dashboard</span>
+            </h1>
+        </div>
+    </section>
+
+    <section id="tugas" class="max-w-7xl mx-auto py-10 px-6">
+        <div class="grid lg:grid-cols-3 gap-6">
+            
+            <div class="glass p-6 rounded-3xl border border-red-500/30 bg-red-500/5 relative overflow-hidden">
+                <div class="absolute -top-4 -right-4 w-20 h-20 bg-red-500/10 rounded-full blur-2xl"></div>
+                <h3 class="text-red-400 font-bold text-xs uppercase tracking-widest mb-4 flex items-center gap-2">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+                    </span>
+                    Deadline Besok!
+                </h3>
+                <div class="space-y-4">
+                    <div class="p-4 bg-slate-900/50 rounded-2xl border border-slate-700">
+                        <p class="font-bold text-white text-lg">Tugas Praktek PBO</p>
+                        <p class="text-xs text-slate-400 mt-1">Kumpul di Lab (3.11) jam 10:00 WIB</p>
+                        <div class="mt-3 flex gap-2">
+                            <span class="text-[9px] bg-red-500/20 text-red-400 px-2 py-1 rounded border border-red-500/20 uppercase font-bold tracking-tighter italic">Penting!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="jadwal" class="glass p-6 rounded-3xl border border-slate-700 lg:col-span-2">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="font-bold flex items-center gap-2 uppercase text-sm tracking-widest text-slate-300">
+                        <span class="text-cyan-400 font-mono">/</span> Matkul Hari Ini
+                    </h3>
+                    <span id="current-date" class="text-[10px] mono text-slate-500 italic"></span>
+                </div>
+                <div id="today-schedule" class="grid sm:grid-cols-2 gap-4"></div>
+            </div>
+        </div>
+
+        <div class="mt-8 glass rounded-3xl border border-slate-700 overflow-hidden">
+            <div class="p-6 border-b border-slate-800 flex justify-between items-center bg-slate-800/20">
+                <h3 class="font-bold text-xs uppercase tracking-widest text-slate-400">Semester 2 Class Schedule</h3>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                    <thead class="bg-slate-900/50 text-slate-500 font-mono text-[9px] uppercase tracking-tighter">
+                        <tr>
+                            <th class="p-4 border-b border-slate-800">Time</th>
+                            <th class="p-4 border-b border-slate-800">Senin</th>
+                            <th class="p-4 border-b border-slate-800 text-white">Selasa</th>
+                            <th class="p-4 border-b border-slate-800">Rabu</th>
+                            <th class="p-4 border-b border-slate-800">Kamis</th>
+                            <th class="p-4 border-b border-slate-800">Jumat</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800/50 text-slate-400 text-xs">
+                        <tr><td class="p-4 font-mono text-cyan-500">08:00 - 10:00</td><td>-</td><td>-</td><td>-</td><td class="text-white">Pancasila</td><td>-</td></tr>
+                        <tr class="bg-slate-800/10"><td class="p-4 font-mono text-cyan-500">10:00 - 12:00</td><td class="text-white">Mat. Diskrit</td><td class="text-white italic">Sistem Operasi</td><td>-</td><td class="text-white">Basis Data</td><td class="text-cyan-400 font-bold underline">PBO (Lab)</td></tr>
+                        <tr><td class="p-4 font-mono text-cyan-500">12:00 - 14:00</td><td class="text-white">Pancasila</td><td class="text-white italic">Komputasi Awan</td><td>-</td><td class="text-white">Struktur Data</td><td>-</td></tr>
+                        <tr class="bg-slate-800/10"><td class="p-4 font-mono text-cyan-500">14:00 - 15:40</td><td>-</td><td class="text-yellow-400">Manajemen B</td><td>-</td><td>-</td><td>-</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="pesan" class="max-w-7xl mx-auto py-10 px-6">
+        <div class="glass p-6 rounded-3xl border border-cyan-500/20 bg-cyan-500/5">
+            <h3 class="text-white font-bold text-sm uppercase tracking-widest mb-4 flex items-center gap-2">
+                <span>💬</span> Kirim Pesan Cepat
+            </h3>
+            <div class="grid md:grid-cols-3 gap-4">
+                <select id="pilih-teman" class="bg-slate-900 border border-slate-700 text-slate-300 text-xs rounded-xl p-3 outline-none focus:border-cyan-500 transition cursor-pointer">
+                    <option value="">Pilih Teman...</option>
+                </select>
+                <input type="text" id="isi-pesan" placeholder="Tulis pesan di sini..." class="bg-slate-900 border border-slate-700 text-slate-300 text-xs rounded-xl p-3 outline-none focus:border-cyan-500 transition">
+                <button onclick="kirimWA()" class="bg-cyan-600 hover:bg-cyan-500 text-slate-900 font-bold text-xs py-3 rounded-xl transition shadow-lg shadow-cyan-500/20 active:scale-95">
+                    KIRIM VIA WHATSAPP
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="anggota" class="max-w-7xl mx-auto py-20 px-6">
+        <div class="flex justify-between items-center mb-10">
+            <h2 class="text-2xl font-extrabold text-white tracking-tighter">Mahasiswa A3</h2>
+            <div class="text-[10px] bg-cyan-500 text-slate-900 px-3 py-1 rounded-full font-bold uppercase tracking-widest">
+                TOTAL: <span id="count">0</span>
+            </div>
+        </div>
+        <div id="grid-anggota" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3"></div>
+    </section>
+
+    <footer class="border-t border-slate-800 py-12 text-center">
+        <p class="text-[10px] text-slate-600 mono uppercase tracking-[0.2em]">Informatika A3 UNIVED &copy; 2026</p>
+    </footer>
+
+    <script>
+        // DATA JADWAL
+        const schedule = {
+            1: [{t:"10:00-12:00", s:"Matematika Diskrit", r:"3.12"}, {t:"12:00-14:00", s:"Pancasila", r:"3.13"}],
+            2: [{t:"10:00-12:00", s:"Sistem Operasi", r:"Perpus"}, {t:"12:00-14:00", s:"Komputasi Awan", r:"3.12"}, {t:"14:00-15:40", s:"Manajemen B", r:"3.6"}],
+            4: [{t:"08:00-10:00", s:"Pancasila", r:"-"}, {t:"10:00-12:00", s:"Basis Data", r:"-"}, {t:"12:00-14:00", s:"Struktur Data", r:"3.8"}],
+            5: [{t:"10:00-12:00", s:"PBO", r:"3.11"}]
+        };
+
+        // DATA ANGGOTA (DARI INPUT BAYU)
+        const members = [
+            { n: "M Alvin", p: "6285758161576", r: "Komti" },
+            { n: "Abdul Hafis", p: "6281228455743", r: "Mhs" },
+            { n: "Anel", p: "62895398878400", r: "Mhs" },
+            { n: "Refki", p: "6282214507585", r: "Mhs" },
+            { n: "Arya", p: "6282213095127", r: "Mhs" },
+            { n: "Chelsi Gebi", p: "6285783229773", r: "Mhs" },
+            { n: "Eka Saputra", p: "6282269052385", r: "Mhs" },
+            { n: "Marisa", p: "6285768093035", r: "Mhs" },
+            { n: "Abdul Hafizh", p: "6283874922301", r: "Mhs" },
+            { n: "Bonang", p: "6282177433319", r: "Mhs" },
+            { n: "Erik", p: "628136102105", r: "Mhs" },
+            { n: "Delsi", p: "6285764470351", r: "Mhs" },
+            { n: "Dhani", p: "6283839597253", r: "Mhs" },
+            { n: "Jay", p: "6285166169688", r: "Mhs" },
+            { n: "Marcel", p: "62895321322959", r: "Mhs" },
+            { n: "Nabila", p: "6285133330092", r: "Mhs" },
+            { n: "Anna", p: "6283180046876", r: "Mhs" },
+            { n: "Nesya", p: "6285758027023", r: "Mhs" },
+            { n: "Rey", p: "6285282920378", r: "Mhs" },
+            { n: "Satrio", p: "6282848432423", r: "Mhs" },
+            { n: "Utari", p: "6285264950514", r: "Mhs" },
+            { n: "Veli", p: "6282241683562", r: "Mhs" },
+            { n: "Widya", p: "6289517806357", r: "Mhs" }
+        ];
+
+        // 1. Render Tanggal & Jadwal Hari Ini
+        const day = new Date().getDay();
+        document.getElementById('current-date').innerText = new Date().toLocaleDateString('id-ID', {weekday:'long', day:'numeric', month:'long'});
+        
+        const todaySchedule = schedule[day] || [];
+        document.getElementById('today-schedule').innerHTML = todaySchedule.length ? todaySchedule.map(s => `
+            <div class="bg-slate-800/40 p-4 rounded-2xl border border-slate-700">
+                <p class="text-[10px] text-cyan-400 font-mono font-bold">${s.t}</p>
+                <p class="text-sm font-bold text-white">${s.s}</p>
+                <p class="text-[9px] text-slate-500 italic uppercase">Ruang: ${s.r}</p>
+            </div>
+        `).join('') : '<p class="text-xs text-slate-500 italic">No class today.</p>';
+
+        // 2. Render Daftar Anggota & Dropdown Pesan
+        document.getElementById('count').innerText = members.length;
+        const selectTeman = document.getElementById('pilih-teman');
+        
+        document.getElementById('grid-anggota').innerHTML = members.map(m => {
+            // Isi Dropdown Pesan
+            const opt = document.createElement('option');
+            opt.value = m.p;
+            opt.innerHTML = m.n;
+            selectTeman.appendChild(opt);
+
+            // Return Card Anggota
+            return `
+                <div class="glass p-4 rounded-2xl border border-slate-700 hover:border-cyan-500/30 transition flex flex-col justify-between h-32">
+                    <div>
+                        <h4 class="text-[11px] font-bold text-white truncate">${m.n}</h4>
+                        <p class="text-[8px] text-slate-500 mono uppercase mb-2">${m.r}</p>
+                    </div>
+                    <a href="https://wa.me/${m.p}" target="_blank" class="w-full text-center bg-slate-800 hover:bg-green-600 text-slate-400 hover:text-white py-2 rounded-lg text-[8px] font-bold transition-all border border-slate-700">WHATSAPP</a>
+                </div>
+            `;
+        }).join('');
+
+        // 3. Fungsi Kirim WA
+        function kirimWA() {
+            const noWA = selectTeman.value;
+            const pesan = document.getElementById('isi-pesan').value;
+            if (!noWA || !pesan) { alert("Pilih teman dan tulis pesan!"); return; }
+            window.open(`https://wa.me/${noWA}?text=${encodeURIComponent(pesan)}`, '_blank');
+        }
+    </script>
+</body>
+</html>
